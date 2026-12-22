@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uma cartinha para você</title>
+
+  <style>
+     body { 
+      margin: 0; background: #efe5f9; 
+      min-height: 100vh;
+      background: #eee5fa;
+      color: #49305f;
+      font-family: Georgia, 'Times New Roman', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+    .pagina {
+      width: 100%;
+      max-width: 430px;
+      min-height: 570px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .subtitulo {
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #8963b3;
+      margin-bottom: 28px;
+    }
+
+    .envelope {
+      font-size: 76px;
+      margin-bottom: 25px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      color: #8d65bd;
+    }
+
+    .envelope:hover {
+      transform: translateY(-5px);
+    }
+
+    h1 {
+      font-size: 25px;
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+
+    .introducao {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #806b98;
+      margin-bottom: 28px;
+    }
+
+    button {
+      border: none;
+      background: #895db5;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 5px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #704398;
+    }
+
+    .cartinha {
+      display: none;
+      width: 100%;
+      background: #faf7ff;
+      padding: 30px 25px;
+      border: 1px solid #d9c5ef;
+      border-radius: 8px;
+      text-align: left;
+      line-height: 1.8;
+      font-size: 16px;
+      animation: aparecer 0.7s ease;
+    }
+
+    .cartinha h2 {
+      font-size: 21px;
+      font-weight: normal;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #704398;
+    }
+
+    .cartinha p {
+      margin-bottom: 15px;
+    }
+
+    .assinatura {
+      margin-top: 25px;
+      text-align: right;
+      color: #8052a8;
+      font-style: italic;
+    }
+
+    .botoes {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .botao-secundario {
+      background: transparent;
+      color: #8052a8;
+      border: 1px solid #b99bd8;
+    }
+
+    .botao-secundario:hover {
+      background: #e9ddf7;
+      color: #623b88;
+    }
+
+    .musica {
+      margin-top: 35px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #8052a8;
+      background: transparent;
+      border: 1px solid #c9b2e2;
+      padding: 9px 16px;
+    }
+
+    .musica:hover {
+      background: #e4d6f3;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .pagina {
+        min-height: 85vh;
+      }
+
+      .cartinha {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="pagina">
+
+    <section id="inicio">
+      <div class="envelope">✉</div>
+
+      <h1>Fiz uma coisinha pra você.</h1>
+
+      <p class="introducao">
+        Voce vai ter que gostar
+      </p>
+
+      <button onclick="abrirCartinha()">
+        1-cartinha
+      </button>
+      <a href="lirios-particulas.html" style="display:block; width:fit-content; margin:12px auto 0; padding:12px 25px; background:#895db5; color:#fff; border-radius:5px; font:13px Arial, sans-serif; text-decoration:none;">2-surpresa </surpresa></a>
+    </section>
+
+    <section class="cartinha" id="cartinha">
+      <h2>Feliz aniversário!</h2>
+     <P> Planejei essa surpresa a um tempinho e não vou mentir que não fiz o 
+       código sozinha (sequei muitos oceanos) kkkkkk. Inclusive, ignora os erros de 
+       digitação, meu teclado é abnt2 e até hj não sei onde fica o acento circunflexo.
+      </p>
+
+      <p>
+        Sabe, queria te dizer que voce é uma das pessoas mais importantes
+        da minha vida, e nao consigo descrever com essas binaridades o que 
+        sinto por voce.
+      </p>
+
+      <p>
+        Voce é a menina mais gentil, carismática e leve que já conheci, fazendo
+        todos os nossos roles serem especiais e divertidos. e isso é algo muito
+        bonito, pois mesmo estando separadas a 1 ano, nada mudou entre nós.
+      </p>
+
+      <p>
+        Espero que coontinue sendo assim, pois nenhum código no mundo conseguiria
+        criar uma sophia.
+        Eu te amo.
+      </p>
+
+      <div class="botoes">
+        <button class="botao-secundario" onclick="voltar()">
+          voltar
+        </button>
+      </div>
+    </section>
+
+    <button class="musica" onclick="tocarMusica()" id="botaoMusica">
+      ♫ 
+    </button>
+
+    <audio id="music" loop> <source src="musica.m4a" type="audio/mp4"></audio>
+  </main>
+
+  <script>
+    function abrirCartinha() {
+      document.getElementById("inicio").style.display = "none";
+      document.getElementById("cartinha").style.display = "block";
+    }
+
+    function voltar() {
+      document.getElementById("cartinha").style.display = "none";
+      document.getElementById("inicio").style.display = "block";
+    }
+
+    function tocarMusica() {
+
+  const audio = document.getElementById("music");
+  const botao = document.getElementById("botaoMusica");
+
+  if (audio.paused) {
+
+    audio.play()
+      .then(() => {
+        botao.innerHTML = "Ⅱ Pausar música";
+      })
+      .catch(() => {
+        alert("Não foi possível reproduzir a música.");
+      });
+
+  } else {
+
+    audio.pause();
+    botao.innerHTML = "♫ Tocar música";
+
+  }
+
+}
+
+  </script>
+
+</body>
+</html>
